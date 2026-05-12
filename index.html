@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LIPROSHA — Luxury Lip Care</title>
+<meta name="description" content="LIPROSHA — Malaysia's premium lip balm and lip care brand. Shop hydrating lip balms, glosses, scrubs and more."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{--black:#000;--white:#fff;--pink:#f2b8cc;--pink-deep:#d4607e;--blush:#fce8ee;--grey:#888;--grey-mid:#333;--font-d:'Cormorant Garamond',serif;--font-b:'DM Sans',sans-serif;--nav-h:56px;--bar-h:38px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:var(--font-b);font-weight:300;overflow-x:hidden;cursor:none;}
+a{color:inherit;text-decoration:none;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+button{cursor:none;border:none;background:none;font-family:inherit;}
+.cursor{position:fixed;top:0;left:0;width:10px;height:10px;background:var(--white);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;}
+.cursor.hover{width:40px;height:40px;background:var(--pink);mix-blend-mode:difference;}
+.watermark{position:fixed;bottom:18px;right:22px;z-index:8000;font-family:var(--font-b);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.18);pointer-events:none;user-select:none;}
+.loader{position:fixed;inset:0;background:var(--black);z-index:9000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;}
+.loader-logo{font-family:var(--font-d);font-size:36px;font-weight:300;letter-spacing:.35em;text-transform:uppercase;}
+.loader-logo em{color:var(--pink);font-style:italic;}
+.loader-bar{width:120px;height:1px;background:rgba(255,255,255,.1);overflow:hidden;}
+.loader-progress{height:100%;background:var(--pink);animation:load 1.3s ease-out forwards;}
+@keyframes load{0%{width:0}100%{width:100%}}
+.announce-bar{background:var(--black);border-bottom:1px solid var(--grey-mid);height:var(--bar-h);overflow:hidden;position:relative;z-index:100;}
+.announce-track{display:flex;height:100%;animation:marquee 26s linear infinite;white-space:nowrap;}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.announce-item{display:inline-flex;align-items:center;height:100%;padding:0 40px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--white);gap:10px;flex-shrink:0;}
+.announce-item span{color:var(--pink);}
+.announce-dot{width:4px;height:4px;background:var(--grey);border-radius:50%;flex-shrink:0;}
+.nav{position:sticky;top:0;z-index:200;height:var(--nav-h);background:rgba(0,0,0,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 32px;transition:background .4s;}
+.nav-left{display:flex;gap:2px;align-items:center;}
+.nav-link{font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;color:rgba(255,255,255,.8);position:relative;transition:color .3s;}
+.nav-link:hover{color:var(--white);}
+.nav-link::after{content:'';position:absolute;bottom:4px;left:14px;right:14px;height:1px;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;}
+.nav-link:hover::after{transform:scaleX(1);}
+.nav-logo{text-align:center;font-family:var(--font-d);font-size:22px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;}
+.nav-logo em{font-style:italic;font-weight:300;color:var(--pink);}
+.nav-right{display:flex;justify-content:flex-end;align-items:center;gap:6px;}
+.nav-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background .2s;color:rgba(255,255,255,.8);}
+.nav-icon:hover{background:rgba(255,255,255,.08);color:var(--white);}
+.nav-icon svg{width:18px;height:18px;}
+.cart-wrap{position:relative;}
+.cart-badge{position:absolute;top:4px;right:4px;width:16px;height:16px;background:var(--pink);color:var(--black);font-size:9px;font-weight:500;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.nav-item{position:relative;}
+.mega-menu{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%) translateY(-8px);min-width:560px;background:rgba(8,8,8,.98);border:1px solid rgba(255,255,255,.08);padding:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,transform .3s;}
+.nav-item:hover .mega-menu{opacity:1;visibility:visible;pointer-events:all;transform:translateX(-50%) translateY(0);}
+.mega-col h4{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);margin-bottom:12px;font-weight:500;}
+.mega-col a{display:block;font-size:12px;color:rgba(255,255,255,.6);padding:5px 0;transition:color .2s,padding-left .2s;}
+.mega-col a:hover{color:var(--white);padding-left:6px;}
+.hero{position:relative;height:calc(100vh - var(--nav-h) - var(--bar-h));min-height:600px;overflow:hidden;display:flex;align-items:flex-end;}
+.hero-bg{position:absolute;inset:0;}
+.hero-bg img{object-position:center top;}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.15) 100%),linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 40%);}
+.hero-content{position:relative;z-index:2;padding:0 60px 80px;max-width:580px;}
+.hero-tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);margin-bottom:20px;opacity:0;}
+.hero-title{font-family:var(--font-d);font-size:clamp(52px,7vw,96px);font-weight:300;line-height:1.0;margin-bottom:24px;opacity:0;}
+.hero-title em{font-style:italic;color:var(--pink);}
+.hero-sub{font-size:13px;letter-spacing:.05em;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:36px;max-width:380px;opacity:0;}
+.hero-cta{display:inline-flex;align-items:center;gap:12px;padding:14px 32px;background:var(--white);color:var(--black);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:background .3s,color .3s,gap .3s;opacity:0;}
+.hero-cta:hover{background:var(--pink);gap:20px;}
+.hero-cta svg{width:16px;height:16px;}
+.hero-scroll{position:absolute;bottom:36px;right:60px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);opacity:0;}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,rgba(255,255,255,.4),transparent);animation:scrollLine 2s ease-in-out infinite;}
+@keyframes scrollLine{0%,100%{transform:scaleY(1);opacity:.4}50%{transform:scaleY(.5);opacity:1}}
+.section{padding:100px 60px;}
+.section-tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);margin-bottom:16px;}
+.section-title{font-family:var(--font-d);font-size:clamp(36px,4vw,60px);font-weight:300;line-height:1.1;}
+.section-title em{font-style:italic;color:var(--pink);}
+.reveal{opacity:0;transform:translateY(40px);}
+.btn-outline{display:inline-flex;align-items:center;gap:12px;padding:14px 36px;border:1px solid rgba(255,255,255,.3);font-size:11px;letter-spacing:.14em;text-transform:uppercase;transition:border-color .3s,background .3s,gap .3s;}
+.btn-outline:hover{border-color:var(--pink);background:rgba(242,184,204,.05);gap:20px;}
+.promo-banner{background:linear-gradient(135deg,#1a0810 0%,#0d0006 100%);border-top:1px solid rgba(242,184,204,.15);border-bottom:1px solid rgba(242,184,204,.15);padding:80px 60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;overflow:hidden;}
+.promo-visual{position:relative;height:500px;border-radius:2px;overflow:hidden;}
+.promo-visual-label{position:absolute;top:24px;left:24px;z-index:2;font-size:10px;letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.6);padding:6px 14px;border:1px solid rgba(242,184,204,.3);}
+.promo-content{padding:20px 0;}
+.promo-title{font-family:var(--font-d);font-size:clamp(38px,4vw,64px);font-weight:300;line-height:1.05;margin-bottom:20px;}
+.promo-title em{font-style:italic;color:var(--pink);}
+.promo-desc{font-size:14px;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:40px;max-width:360px;}
+.promo-desc strong{color:var(--pink);font-weight:400;}
+.products-section{padding:100px 60px;background:var(--black);}
+.products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.prod-card{cursor:none;}
+.prod-card-img{position:relative;overflow:hidden;height:340px;margin-bottom:16px;}
+.prod-card-img img{transition:transform .6s ease;}
+.prod-card:hover .prod-card-img img{transform:scale(1.05);}
+.prod-quick-add{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.85);padding:14px;text-align:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid rgba(242,184,204,.3);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;}
+.prod-card:hover .prod-quick-add{opacity:1;transform:translateY(0);}
+.prod-quick-add:hover{background:var(--pink);color:var(--black);}
+.prod-name{font-size:13px;letter-spacing:.04em;margin-bottom:6px;line-height:1.4;}
+.prod-sub{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.06em;margin-bottom:8px;}
+.prod-price{font-size:13px;color:var(--pink);}
+.cat-section{padding:0 0 100px;}
+.cat-header{padding:0 60px 40px;}
+.cat-grid{display:grid;grid-template-columns:1fr 1.2fr 1fr;grid-template-rows:380px 300px;gap:3px;}
+.cat-tile{position:relative;overflow:hidden;display:flex;align-items:flex-end;cursor:none;}
+.cat-tile-bg{position:absolute;inset:0;transition:transform .7s ease;}
+.cat-tile-bg img{transition:transform .7s ease;}
+.cat-tile:hover .cat-tile-bg img{transform:scale(1.06);}
+.cat-fallback{position:absolute;inset:0;}
+.cat-label{position:relative;z-index:2;padding:24px;width:100%;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 100%);}
+.cat-name{font-family:var(--font-d);font-size:26px;font-weight:300;display:block;margin-bottom:8px;}
+.cat-link{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:8px;transition:color .3s,gap .3s;}
+.cat-tile:hover .cat-link{color:var(--pink);gap:14px;}
+.vto-section{padding:120px 60px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#0d0006 0%,#1a0810 50%,#0d0006 100%);border-top:1px solid rgba(242,184,204,.1);border-bottom:1px solid rgba(242,184,204,.1);}
+.vto-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--font-d);font-size:clamp(80px,15vw,220px);font-weight:300;font-style:italic;color:rgba(242,184,204,.04);white-space:nowrap;pointer-events:none;}
+.vto-content{position:relative;z-index:2;}
+.vto-icon{width:64px;height:64px;border-radius:50%;border:1px solid rgba(242,184,204,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 30px;}
+.vto-icon svg{width:28px;height:28px;color:var(--pink);}
+.vto-title{font-family:var(--font-d);font-size:clamp(40px,5vw,72px);font-weight:300;margin-bottom:20px;}
+.vto-title em{font-style:italic;color:var(--pink);}
+.vto-desc{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:40px;letter-spacing:.04em;}
+.footer{padding:80px 60px 40px;border-top:1px solid rgba(255,255,255,.08);}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+.footer-brand{font-family:var(--font-d);font-size:28px;font-weight:300;letter-spacing:.1em;margin-bottom:16px;}
+.footer-brand em{font-style:italic;color:var(--pink);}
+.footer-tagline{font-size:12px;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:30px;max-width:280px;}
+.email-form{display:flex;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:10px;gap:10px;}
+.email-form input{flex:1;background:none;border:none;outline:none;color:var(--white);font-family:var(--font-b);font-size:12px;letter-spacing:.06em;}
+.email-form input::placeholder{color:rgba(255,255,255,.3);}
+.email-form button{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);padding:4px 0;transition:color .2s;}
+.email-form button:hover{color:var(--white);}
+.footer-col h5{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:20px;font-weight:400;}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.55);padding:6px 0;letter-spacing:.04em;transition:color .2s;}
+.footer-col a:hover{color:var(--white);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;gap:20px;}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.25);letter-spacing:.06em;}
+.social-links{display:flex;gap:16px;}
+.social-link{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);transition:border-color .3s,color .3s,background .3s;}
+.social-link:hover{border-color:var(--pink);color:var(--pink);background:rgba(242,184,204,.05);}
+.social-link svg{width:15px;height:15px;}
+@media(max-width:900px){.nav{padding:0 20px;}.nav-left{display:none;}.section,.products-section{padding-left:24px;padding-right:24px;}.hero-content{padding:0 24px 60px;}.promo-banner{grid-template-columns:1fr;}.products-grid{grid-template-columns:repeat(2,1fr);}.cat-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,260px);}.footer-top{grid-template-columns:1fr 1fr;gap:40px;}.hero-scroll{display:none;}}
+@media(max-width:600px){.cat-grid{grid-template-columns:1fr;grid-template-rows:repeat(6,200px);}.footer-top{grid-template-columns:1fr;}.products-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="watermark">© JTHIESH WEBS</div>
+<div class="loader" id="loader"><div class="loader-logo">lip<em>rosha</em></div><div class="loader-bar"><div class="loader-progress"></div></div></div>
+<div class="announce-bar"><div class="announce-track">
+<div class="announce-item">new arrival 💋 ultra hydra balm <span>shop now →</span></div><div class="announce-dot"></div>
+<div class="announce-item">free lip scrub 🩷 with any RM120+ order <span>shop now →</span></div><div class="announce-dot"></div>
+<div class="announce-item">💕 vegan · cruelty-free · dermatologist tested</div><div class="announce-dot"></div>
+<div class="announce-item">free peninsular malaysia shipping on orders over RM80</div><div class="announce-dot"></div>
+<div class="announce-item">new arrival 💋 ultra hydra balm <span>shop now →</span></div><div class="announce-dot"></div>
+<div class="announce-item">free lip scrub 🩷 with any RM120+ order <span>shop now →</span></div><div class="announce-dot"></div>
+<div class="announce-item">💕 vegan · cruelty-free · dermatologist tested</div><div class="announce-dot"></div>
+<div class="announce-item">free peninsular malaysia shipping on orders over RM80</div><div class="announce-dot"></div>
+</div></div>
+<nav class="nav" id="mainNav">
+  <div class="nav-left">
+    <div class="nav-item"><a href="#balms" class="nav-link">Lip Balms</a>
+      <div class="mega-menu">
+        <div class="mega-col"><h4>Balms</h4><a href="#balms">Hydra Balm</a><a href="#balms">Tinted Balm</a><a href="#balms">SPF Balm</a><a href="#balms">Butter Balm</a></div>
+        <div class="mega-col"><h4>Treatment</h4><a href="#treatment">Lip Scrub</a><a href="#treatment">Overnight Mask</a><a href="#treatment">Lip Plumper</a><a href="#treatment">Exfoliant</a></div>
+        <div class="mega-col"><h4>Featured</h4><a href="#collections">Gift Sets</a><a href="#collections">Bestsellers</a><a href="#collections">New Arrivals</a></div>
+      </div>
+    </div>
+    <div class="nav-item"><a href="#gloss" class="nav-link">Lip Gloss</a>
+      <div class="mega-menu" style="min-width:360px;grid-template-columns:1fr 1fr;">
+        <div class="mega-col"><h4>Gloss</h4><a href="#gloss">Crystal Gloss</a><a href="#gloss">Shimmer Gloss</a><a href="#gloss">Hydra Gloss</a></div>
+        <div class="mega-col"><h4>Shop</h4><a href="#collections">Gift Sets</a><a href="#collections">Bundles</a><a href="#collections">Shop All</a></div>
+      </div>
+    </div>
+    <a href="#treatment" class="nav-link">Treatment</a>
+    <a href="#collections" class="nav-link">Collections</a>
+  </div>
+  <a href="#top" class="nav-logo">lip<em>rosha</em></a>
+  <div class="nav-right">
+    <a href="#" class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></a>
+    <a href="#" class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+    <div class="cart-wrap">
+      <a href="#" class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+      <div class="cart-badge">3</div>
+    </div>
+  </div>
+</nav>
+<section class="hero" id="top"><div class="hero-bg"><img src="C:/Users/USER/.gemini/antigravity/brain/11a317ff-e1cd-4455-84eb-94472f5afd6e/hero_liprosha_1778156003551.png" alt="LIPROSHA luxury lip balm collection" loading="eager"/></div><div class="hero-content"><p class="hero-tag" id="hero-tag">New Collection 2026</p><h1 class="hero-title" id="hero-title">pure<br><em>lip luxury</em><br>redefined</h1><p class="hero-sub" id="hero-sub">Discover LIPROSHA's award-winning lip care. <strong style="color:var(--pink)">Save 20%</strong> on the Ultra Hydra Balm — limited time only.</p><a href="#balms" class="hero-cta" id="hero-cta">shop the collection <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div><div class="hero-scroll" id="hero-scroll"><div class="scroll-line"></div><span>scroll</span></div></section>
+<section class="promo-banner reveal" id="promo"><div class="promo-visual"><img src="C:/Users/USER/.gemini/antigravity/brain/11a317ff-e1cd-4455-84eb-94472f5afd6e/promo_banner_img_1778156131206.png" alt="LIPROSHA campaign 2026" style="width:100%;height:100%;object-fit:cover;"/><div class="promo-visual-label">Campaign 2026</div></div><div class="promo-content"><p class="section-tag">Limited time</p><h2 class="promo-title">the hydra<br><em>collection</em></h2><p class="promo-desc">Intensely nourishing, long-lasting moisture for your lips. Our best-selling Ultra Hydra Balm now in 8 new shades. <strong>Save 20%</strong> for 48 hours only.</p><a href="#balms" class="btn-outline">explore now <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></section>
+<section class="products-section" id="balms">
+<div class="products-header reveal"><div><p class="section-tag">bestsellers</p><h2 class="section-title">lip <em>balms</em></h2></div><a href="#collections" class="btn-outline" style="padding:10px 24px;font-size:10px">view all</a></div>
+<div class="products-grid">
+<div class="prod-card reveal"><div class="prod-card-img"><img src="C:/Users/USER/.gemini/antigravity/brain/11a317ff-e1cd-4455-84eb-94472f5afd6e/product_hydra_balm_1778156019787.png" alt="Ultra Hydra Balm"/><div class="prod-quick-add">quick add +</div></div><p class="prod-name">Ultra Hydra Balm</p><p class="prod-sub">Shade: Rose Nude</p><p class="prod-price">RM 48</p></div>
+<div class="prod-card reveal" style="transition-delay:.08s"><div class="prod-card-img"><img src="C:/Users/USER/.gemini/antigravity/brain/11a317ff-e1cd-4455-84eb-94472f5afd6e/product_tinted_1778156100126.png" alt="Tinted Velvet Balm"/><div class="prod-quick-add">quick add +</div></div><p class="prod-name">Tinted Velvet Balm</p><p class="prod-sub">5 Shades Available</p><p class="prod-price">RM 55</p></div>
+<div class="prod-card reveal" style="transition-delay:.16s"><div class="prod-card-img"><img src="C:/Users/USER/.gemini/antigravity/brain/11a317ff-e1cd-4455-84eb-94472f5afd6e/product_gloss_1778156037688.png" alt="Crystal Lip Gloss"/><div class="prod-quick-add">quick add +</div></div><p class="prod-name">Crystal Lip Gloss</p><p class="prod-sub">Shade: Petal Pink</p><p class="prod-price">RM 42</p></div>
+<div class="prod-card reveal" style="transition-delay:.24s"><div class="prod-card-img"><img src="C:/Users/USER/.gemini/antigravity/brain/11a317ff-e1cd-4455-84eb-94472f5afd6e/product_giftset_1778156115415.png" alt="Lip Luxe Gift Set"/><div class="prod-quick-add">quick add +</div></div><p class="prod-name">Lip Luxe Gift Set</p><p class="prod-sub">Balm + Gloss + Scrub</p><p class="prod-price">RM 128</p></div>
+</div></section>
+<section class="products-section" id="treatment" style="background:#0a0005;padding-top:60px;">
+<div class="products-header reveal"><div><p class="section-tag">lip care</p><h2 class="section-title">treatment <em>essentials</em></h2></div><a href="#collections" class="btn-outline" style="padding:10px 24px;font-size:10px">view all</a></div>
+<div class="products-grid">
+<div class="prod-card reveal"><div class="prod-card-img"><img src="C:/Users/USER/.gemini/antigravity/brain/11a317ff-e1cd-4455-84eb-94472f5afd6e/product_scrub_1778156054005.png" alt="Rose Sugar Lip Scrub"/><div class="prod-quick-add">quick add +</div></div><p class="prod-name">Rose Sugar Lip Scrub</p><p class="prod-sub">Exfoliating · Softening</p><p class="prod-price">RM 38</p></div>
+<div class="prod-card reveal" style="transition-delay:.08s"><div class="prod-card-img"><img src="C:/Users/USER/.gemini/antigravity/brain/11a317ff-e1cd-4455-84eb-94472f5afd6e/product_mask_1778156068917.png" alt="Overnight Repair Mask"/><div class="prod-quick-add">quick add +</div></div><p class="prod-name">Overnight Repair Mask</p><p class="prod-sub">Hyaluronic · Peptides</p><p class="prod-price">RM 65</p></div>
+<div class="prod-card reveal" style="transition-delay:.16s"><div class="prod-card-img"><img src="C:/Users/USER/.gemini/antigravity/brain/11a317ff-e1cd-4455-84eb-94472f5afd6e/product_plumper_1778156084339.png" alt="Plump and Glow Serum"/><div class="prod-quick-add">quick add +</div></div><p class="prod-name">Plump &amp; Glow Serum</p><p class="prod-sub">Volume Boosting</p><p class="prod-price">RM 78</p></div>
+<div class="prod-card reveal" style="transition-delay:.24s"><div class="prod-card-img"><img src="C:/Users/USER/.gemini/antigravity/brain/11a317ff-e1cd-4455-84eb-94472f5afd6e/collection_flatlay_1778156193892.png" alt="Full Lip Ritual Set"/><div class="prod-quick-add">quick add +</div></div><p class="prod-name">Full Lip Ritual Set</p><p class="prod-sub">Complete Routine</p><p class="prod-price">RM 168</p></div>
+</div></section>
+<section class="cat-section reveal" id="collections">
+<div class="cat-header"><p class="section-tag">explore</p><h2 class="section-title">shop by <em>category</em></h2></div>
+<div class="cat-grid">
+<a href="#balms" class="cat-tile"><div class="cat-tile-bg" style="position:absolute;inset:0;background:linear-gradient(160deg,#1a0008,#c62828 80%,#ef9a9a);"></div><div class="cat-label"><span class="cat-name">lip balms</span><span class="cat-link">shop now →</span></div></a>
+<a href="#gloss" class="cat-tile"><div class="cat-tile-bg" style="position:absolute;inset:0;background:linear-gradient(160deg,#0d0820,#4a0080 80%,#9c27b0);"></div><div class="cat-label"><span class="cat-name">lip gloss</span><span class="cat-link">shop now →</span></div></a>
+<a href="#treatment" class="cat-tile"><div class="cat-tile-bg" style="position:absolute;inset:0;background:linear-gradient(160deg,#180a00,#bf360c 80%,#ff8a65);"></div><div class="cat-label"><span class="cat-name">lip scrubs</span><span class="cat-link">shop now →</span></div></a>
+<a href="#treatment" class="cat-tile"><div class="cat-tile-bg" style="position:absolute;inset:0;background:linear-gradient(160deg,#1a0810,#d4607e 80%,#f8bbd0);"></div><div class="cat-label"><span class="cat-name">lip masks</span><span class="cat-link">shop now →</span></div></a>
+<a href="#treatment" class="cat-tile"><div class="cat-tile-bg" style="position:absolute;inset:0;background:linear-gradient(160deg,#0a1505,#2e7d32 80%,#a5d6a7);"></div><div class="cat-label"><span class="cat-name">plumpers</span><span class="cat-link">shop now →</span></div></a>
+<a href="#collections" class="cat-tile"><div class="cat-tile-bg" style="position:absolute;inset:0;background:linear-gradient(160deg,#0d0820,#1565c0 80%,#90caf9);"></div><div class="cat-label"><span class="cat-name">gift sets</span><span class="cat-link">shop now →</span></div></a>
+</div></section>
+<section class="vto-section" id="gloss">
+<div class="vto-bg-text">glow up</div>
+<div class="vto-content reveal">
+<div class="vto-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+<h2 class="vto-title">virtual <em>try-on</em></h2>
+<p class="vto-desc">Try on our lip balms and glosses — find your perfect shade, instantly.</p>
+<a href="#balms" class="hero-cta" style="display:inline-flex;">discover your shade <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div></section>
+<footer class="footer">
+<div class="footer-top">
+<div>
+<div class="footer-brand">lip<em>rosha</em></div>
+<p class="footer-tagline">Premium lip care for every Malaysian. Vegan, cruelty-free, dermatologist-tested — because your lips deserve the best.</p>
+<div class="email-form"><input type="email" placeholder="your email address"/><button type="button">subscribe</button></div>
+</div>
+<div class="footer-col"><h5>Help</h5><a href="#">Contact Us</a><a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Order Tracking</a><a href="#">Returns</a></div>
+<div class="footer-col"><h5>Company</h5><a href="#">About LIPROSHA</a><a href="#">Our Ingredients</a><a href="#">Rewards</a><a href="#">Refer a Friend</a><a href="#">Gift Cards</a></div>
+<div class="footer-col"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Accessibility</a><a href="#">Cookie Policy</a></div>
+</div>
+<div class="footer-bottom">
+<p class="footer-copy">© 2026 LIPROSHA. All rights reserved. Prices in Malaysian Ringgit (RM).</p>
+<div class="social-links">
+<a href="#" class="social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
+<a href="#" class="social-link"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.16 8.16 0 004.77 1.52V6.76a4.84 4.84 0 01-1-.07z"/></svg></a>
+<a href="#" class="social-link"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+<a href="#" class="social-link"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+</div>
+</div>
+</footer>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const l=document.getElementById('loader');
+    gsap.to(l,{opacity:0,duration:.6,ease:'power2.out',onComplete:()=>l.style.display='none'});
+  },1400);
+});
+const heroTl=gsap.timeline({delay:1.5});
+heroTl
+  .to('#hero-tag',{opacity:1,y:0,duration:.6,ease:'power3.out'})
+  .to('#hero-title',{opacity:1,y:0,duration:.9,ease:'power3.out'},'-=0.3')
+  .to('#hero-sub',{opacity:1,y:0,duration:.7,ease:'power3.out'},'-=0.5')
+  .to('#hero-cta',{opacity:1,y:0,duration:.6,ease:'power3.out'},'-=0.4')
+  .to('#hero-scroll',{opacity:1,duration:.6},'-=0.2');
+gsap.utils.toArray('.reveal').forEach(el=>{
+  gsap.fromTo(el,{opacity:0,y:50},{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none none'}});
+});
+const cursor=document.getElementById('cursor');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function anim(){cx+=(mx-cx)*.12;cy+=(my-cy)*.12;cursor.style.left=cx+'px';cursor.style.top=cy+'px';requestAnimationFrame(anim);})();
+document.querySelectorAll('a,button,.cat-tile,.prod-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cursor.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>cursor.classList.remove('hover'));
+});
+window.addEventListener('scroll',()=>{
+  document.querySelector('.nav').style.background=window.scrollY>40?'rgba(0,0,0,.97)':'rgba(0,0,0,.92)';
+});
+</script>
+</body>
+</html>
